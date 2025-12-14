@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:stranger_things/const.dart';
 
 void main() {
   runApp(const MyApp());
@@ -114,6 +115,31 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Stranger Things"), backgroundColor: Colors.red),
+      body: ListView.builder(
+        itemBuilder: (context, index) {
+          return SizedBox(
+            height: 100,
+            child: Card(
+              child: ListTile(
+                title: Text(characters[index].name),
+                subtitle: Text(characters[index].description),
+                leading: Container(
+                  width: 50,
+                  height: 100,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(image: NetworkImage(characters[index].imageUrl), fit: BoxFit.cover),
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                ),
+                // leading: Container(
+                //   decoration: BoxDecoration(image: DecorationImage(image: NetworkImage(characters[index].imageUrl))),
+                // ),
+              ),
+            ),
+          );
+        },
+        itemCount: characters.length,
+      ),
     );
   }
 }
